@@ -1,0 +1,11 @@
+{
+  "name": "Respondo",
+  "version": "1.0.0",
+  "description": "Introducing Respondo, the revolutionary Chrome extension that utilizes AI-powered natural language processing to instantly generate intelligent and contextually appropriate email responses. Say goodbye to writer's block and save valuable time as Respondo seamlessly integrates into your email workflow, providing personalized suggestions tailored to the conversation at hand. With efficiency and precision, compose professional and thoughtfully-crafted email replies that reflect your unique style, all with the power of AI at your fingertips. Elevate your email communication with Respondo and experience the ease of automated responses, designed to enhance productivity and streamline your inbox.",
+  "manifest_version": 3,
+  "author": "Perry Smith-Moss",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Respondo"
+  }
+}
