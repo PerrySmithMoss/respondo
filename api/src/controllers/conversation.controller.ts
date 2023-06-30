@@ -7,9 +7,9 @@ export async function generateEmailResponseController(
   res: Response
 ) {
   try {
-    const { email } = req.body;
+    const { emailInput } = req.body;
 
-    const data = await generateResponse(email);
+    const data = await generateResponse(emailInput);
 
     return res.status(200).json(data);
   } catch (e: any) {

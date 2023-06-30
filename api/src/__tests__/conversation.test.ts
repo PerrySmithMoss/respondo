@@ -5,7 +5,7 @@ import * as ConversationService from "../services/conversation.service";
 const app = createServer();
 
 const mockedInput = {
-  email:
+  emailInput:
     "Dear Jane Doe,\n\nCongratulations! We are pleased to offer you the position of promotional mascot for Respondo. Please find attached the detailed offer letter.\n\nWe look forward to your positive response.\n\nBest regards,\nRespondo",
 };
 
@@ -29,8 +29,8 @@ describe("POST /api/conversation/generateEmailResponse", () => {
           code: "invalid_type",
           expected: "string",
           received: "undefined",
-          path: ["body", "email"],
-          message: "Email is required",
+          path: ["body", "emailInput"],
+          message: "emailInput is required",
         },
       ]);
     });
@@ -52,7 +52,7 @@ describe("POST /api/conversation/generateEmailResponse", () => {
       expect(body).toEqual(generatedEmailPayload);
 
       expect(createConversationServiceMock).toHaveBeenCalledWith(
-        mockedInput.email
+        mockedInput.emailInput
       );
     });
   });
