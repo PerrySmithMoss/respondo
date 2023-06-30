@@ -1,14 +1,12 @@
-import express from "express";
-import "dotenv/config"
-import router from "./routes";
+import "dotenv/config";
+import createServer from "./utils/server";
 
-const app = express();
 const PORT = process.env.SERVER_PORT;
 
-app.use(router)
+const app = createServer();
 
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on: ${process.env.SERVER_URL}:${process.env.SERVER_PORT}`);
+  console.log(
+    `🚀 Server running on: ${process.env.SERVER_URL}:${process.env.SERVER_PORT}`
+  );
 });
-
-export default app;

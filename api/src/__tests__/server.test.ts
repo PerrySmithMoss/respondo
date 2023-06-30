@@ -1,15 +1,14 @@
-import supertest from "supertest"
-import app from "../server"
+import supertest from "supertest";
+import createServer from "../utils/server";
 
-describe('GET /', () => { 
-    it("should return status 200", async () => {
-        const res = await supertest(app).get('/')
+const app = createServer();
 
-        expect(res.statusCode).toEqual(200)
-    })
-    it("should return json message: 'Yo!'", async () => {
-        const res = await supertest(app).get('/')
+describe("GET /", () => {
+  it("should return status code 200 and a response message of 'Yo!'", async () => {
+    const { statusCode, body } = await supertest(app).get("/");
 
-        expect(res.body).toEqual({message: "Yo!"})
-    })
-})
+    expect(statusCode).toBe(200);
+
+    expect(body.message).toBe("Yo!");
+  });
+});
