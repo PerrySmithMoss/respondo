@@ -6,8 +6,8 @@
   "author": "Perry Smith-Moss",
   "license": "MIT",
   "scripts": {
-    "dev": "nodemon --watch './**/*.ts' --exec 'ts-node' src/server.ts",
-    "start": "node dist/src/server.js",
+    "dev": "nodemon --watch './**/*.ts' --exec 'ts-node' src/app.ts",
+    "start": "node dist/src/app.js",
     "build": "yarn tsc -p .",
     "test": "jest",
     "test:coverage": "jest --coverage"

@@ -16,6 +16,26 @@ const generatedEmailPayload = {
 };
 
 describe("POST /api/conversation/generateEmailResponse", () => {
+  describe("given the request body being invalid", () => {
+    it("should return status code 400 and json containing the error message", async () => {
+      const { statusCode, body } = await supertest(app)
+        .post("/api/conversation/generateEmailResponse")
+        .send();
+
+      expect(statusCode).toBe(400);
+
+      expect(body).toEqual([
+        {
+          code: "invalid_type",
+          expected: "string",
+          received: "undefined",
+          path: ["body", "email"],
+          message: "Email is required",
+        },
+      ]);
+    });
+  });
+
   describe("given the request body being valid", () => {
     it("should return status code 200 and json containing the data response", async () => {
       const createConversationServiceMock = jest
