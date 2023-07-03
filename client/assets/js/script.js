@@ -1,7 +1,8 @@
-const serverDomain = "http://localhost:5001";
+const serverDomain = "https://respondo.onrender.com";
 const endpoint = "/api/conversation/generateEmailResponse";
 const form = document.getElementById("generateEmailForm");
 const generateBtn = document.getElementById("generateBtn");
+const copyBtn = document.getElementById("copyBtn");
 const output = document.getElementById("output");
 const generatedResponse = document.getElementById("generatedEmailResponse");
 
@@ -44,6 +45,8 @@ async function getEmailResponse(formData) {
     console.error(e);
   }
 }
+
+copyBtn.addEventListener('click', copyText)
 
 function copyText() {
   const text = document.getElementById("generatedEmailResponse");
