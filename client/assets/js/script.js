@@ -1,5 +1,7 @@
-const serverDomain = "http://localhost:5001";
-const endpoint = "/api/conversation/generateEmailResponse";
+const serverDomain = "https://api.openai.com";
+const endpoint = "/v1/chat/completions";
+const apiKey = "{YOUR_API_KEY}";
+
 const form = document.getElementById("generateEmailForm");
 const generateBtn = document.getElementById("generateBtn");
 const output = document.getElementById("output");
@@ -11,35 +13,47 @@ form.addEventListener("submit", async (e) => {
   const formData = new FormData(form);
 
   const formDataSerealized = Object.fromEntries(formData);
+  const text = formDataSerealized.emailInput;
 
   generateBtn.disabled = true;
-  generateBtn.classList.add("loading")
+  generateBtn.classList.add("loading");
   loadingIndicator.style.display = "block";
-  
-  const res = await getEmailResponse(formDataSerealized);
+
+  const res = await getEmailResponse(text);
 
   generateBtn.disabled = false;
-  generateBtn.classList.remove("loading")
+  generateBtn.classList.remove("loading");
   loadingIndicator.style.display = "none";
 
   generatedResponse.innerHTML = res;
   output.style.display = "block";
 });
 
-async function getEmailResponse(formData) {
+async function getEmailResponse(text) {
   try {
+    const data = {
+      model: "gpt-3.5-turbo",
+      messages: [
+        {
+          role: "user",
+          content: `Can you help me respond to the following email? ${text}`,
+        },
+      ],
+    };
+
     const response = await fetch(`${serverDomain}${endpoint}`, {
       method: "POST",
-      body: JSON.stringify(formData),
+      body: JSON.stringify(data),
       headers: {
         "Content-type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
       },
     });
     const json = await response.json();
 
-    const data = json.content;
+    const reply = json.choices[0].message.content;
 
-    return data;
+    return reply;
   } catch (e) {
     console.error(e);
   }
