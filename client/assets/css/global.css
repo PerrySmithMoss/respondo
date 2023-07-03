@@ -51,7 +51,7 @@ p {
 .header {
   color: #454545;
   font-weight: 400;
-  margin: 7px 0 5px 16px;
+  margin: 7px 0 5px 12px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -64,11 +64,10 @@ p {
   padding-bottom: 12px;
   background: #fafafa 0 0 no-repeat padding-box;
   border-radius: 0 0 4px 4px;
-  opacity: 1;
 }
 
 .form {
-  margin: 0px 0 0px 16px;
+  margin: 0px 0 0px 12px;
   background-color: transparent;
   background-repeat: no-repeat;
   text-align: left;
@@ -79,7 +78,7 @@ p {
   white-space: normal;
   outline: none;
   font-size: 14px;
-  width: 262px;
+  width: 270px;
   color: #2c2c2c;
   border-radius: 0.125rem;
 }
@@ -101,7 +100,7 @@ p {
   align-items: center;
   height: 38px;
   font-size: 14px;
-  width: 268px;
+  width: 276px;
   border-width: 0;
   border-style: solid;
   border-color: #e5e7eb;
