@@ -4,6 +4,7 @@ const apiKey = "{YOUR_API_KEY}";
 
 const form = document.getElementById("generateEmailForm");
 const generateBtn = document.getElementById("generateBtn");
+const copyBtn = document.getElementById("copyBtn");
 const output = document.getElementById("output");
 const generatedResponse = document.getElementById("generatedEmailResponse");
 
@@ -58,6 +59,8 @@ async function getEmailResponse(text) {
     console.error(e);
   }
 }
+
+copyBtn.addEventListener('click', copyText)
 
 function copyText() {
   const text = document.getElementById("generatedEmailResponse");
