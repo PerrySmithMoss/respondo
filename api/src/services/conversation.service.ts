@@ -1,4 +1,6 @@
 import { openAi } from "../lib/openAi";
+import { APIError } from "../shared/classes/ApiError";
+import { BaseError } from "../shared/classes/BaseError";
 
 export async function generateResponse(input: string) {
   try {
@@ -18,10 +20,10 @@ export async function generateResponse(input: string) {
   } catch (error: any) {
     if (error.response) {
       console.error(`${error.response.status}: ${error.response.data}`);
-      throw new Error(error.response.data);
+      throw new APIError(error.response.data);
     } else {
       console.error(error.message);
-      throw new Error(error.message);
+      throw new BaseError(error.message);
     }
   }
 }

@@ -1,27 +1,18 @@
 import { NextFunction, Request, Response } from "express";
+import { BaseError } from "../shared/classes/BaseError";
+import { errorHandler } from "../shared/classes/ErrorHandler";
 
-const errorHandler = (
-  error: Error,
+const errorMiddleWare = async (
+  error: BaseError,
   req: Request,
   res: Response,
   next: NextFunction
 ) => {
-    console.log(error);
-    
-//   if (error.name === "ValidationError") {
-//     return res.status(400).send({
-//       type: "ValidationError",
-//       details: error.details,
-//     });
-//   }
-
-//   if (error instanceof AppError) {
-//     return res.status(error.statusCode).json({
-//       errorCode: error.errorCode,
-//     });
-//   }
-
-  return res.status(500).send("Something went wrong");
+  if (!errorHandler.isTrustedError(error)) {
+    next(error);
+    return;
+  }
+  await errorHandler.handleError(error);
 };
 
-export default errorHandler;
+export default errorMiddleWare;

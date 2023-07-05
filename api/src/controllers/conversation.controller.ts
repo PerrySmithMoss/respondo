@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { generateResponse } from "../services/conversation.service";
-import { generateEmailResponseInput } from "../schema/conversation.schema";
+import { generateEmailResponseInput } from "../schemas/conversation.schema";
 
 export async function generateEmailResponseController(
   req: Request<{}, {}, generateEmailResponseInput["body"]>,

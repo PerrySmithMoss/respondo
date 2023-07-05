@@ -1,12 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 
 const tryCatch =
-  (
-    controller: (
-      req: Request,
-      res: Response
-    ) => Promise<Response<any, Record<string, any>>>
-  ) =>
+  (controller: (req: Request, res: Response) => Promise<void>) =>
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       await controller(req, res);
