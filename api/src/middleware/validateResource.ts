@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { AnyZodObject } from "zod";
+import { HttpStatusCode } from "../shared/types/http";
 
 const validate =
   (schema: AnyZodObject) =>
@@ -12,7 +13,10 @@ const validate =
       });
       next();
     } catch (e: any) {
-      return res.status(400).send(e.errors);
+      return res.status(HttpStatusCode.BAD_REQUEST).json({
+        status: HttpStatusCode.BAD_REQUEST,
+        errors: e.errors,
+      });
     }
   };
 
