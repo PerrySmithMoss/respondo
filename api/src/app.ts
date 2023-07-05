@@ -1,12 +1,8 @@
-import "dotenv/config";
 import createServer from "./utils/server";
-
-const PORT = process.env.PORT;
+import config from "./config/app.config";
 
 const app = createServer();
 
-app.listen(PORT, () => {
-  console.log(
-    `🚀 Server running on: ${process.env.SERVER_URL}:${process.env.PORT}`
-  );
+app.listen(config.serverPort, () => {
+  console.log(`🚀 Server running on: ${config.serverURL}:${config.serverPort}`);
 });

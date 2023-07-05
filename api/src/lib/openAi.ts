@@ -1,10 +1,8 @@
-import "dotenv/config";
 import { Configuration, OpenAIApi } from "openai";
-
-const OPEN_API_KEY = process.env.OPEN_AI_KEY;
+import appConfig from "../config/app.config";
 
 const config = new Configuration({
-  apiKey: OPEN_API_KEY,
+  apiKey: appConfig.openAiKey,
 });
 
 export const openAi = new OpenAIApi(config);

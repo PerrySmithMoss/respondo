@@ -1,6 +1,7 @@
 import express from "express";
 import router from "../routes";
 import cors from "cors";
+import errorHandler from "../middleware/errorHandler";
 
 function createServer() {
   const app = express();
@@ -10,6 +11,8 @@ function createServer() {
   app.use(cors())
 
   app.use(router);
+
+  app.use(errorHandler);
 
   return app;
 }
