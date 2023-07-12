@@ -8,9 +8,6 @@
     (Better) Error handling
     </li>
     <li>
-    Input validation
-    </li>
-    <li>
     Rate Limit endpoints 
     </li>
 </ul>
