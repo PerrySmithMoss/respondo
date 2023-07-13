@@ -1,11 +1,11 @@
 import { NextFunction, Request, Response } from "express";
-import { BaseError } from "../shared/classes/BaseError";
-import { errorHandler } from "../shared/classes/ErrorHandler";
+import { BaseError } from "../shared/errors/BaseError";
+import { errorHandler } from "../shared/errors/ErrorHandler";
 
 const errorMiddleWare = async (
   error: BaseError,
-  req: Request,
-  res: Response,
+  _req: Request,
+  _res: Response,
   next: NextFunction
 ) => {
   if (!errorHandler.isTrustedError(error)) {

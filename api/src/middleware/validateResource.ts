@@ -12,10 +12,11 @@ const validate =
         params: req.params,
       });
       next();
-    } catch (e: any) {
+    } catch (err: any) {
+      // @TODO: pass error to the errorHandler middleware instead (next(err))
       return res.status(HttpStatusCode.BAD_REQUEST).json({
         status: HttpStatusCode.BAD_REQUEST,
-        errors: e.errors,
+        errors: err.errors,
       });
     }
   };
