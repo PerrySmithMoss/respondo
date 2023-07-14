@@ -1,18 +1,38 @@
 import { NextFunction, Request, Response } from "express";
 import { BaseError } from "../shared/errors/BaseError";
-import { errorHandler } from "../shared/errors/ErrorHandler";
+import { HttpStatusCode } from "../shared/types/http";
 
 const errorMiddleWare = async (
   error: BaseError,
   _req: Request,
-  _res: Response,
-  next: NextFunction
+  res: Response,
+  _next: NextFunction
 ) => {
-  if (!errorHandler.isTrustedError(error)) {
-    next(error);
-    return;
+  if (process.env.NODE_ENV === "development") devErrors(res, error) 
+  else if (process.env.NODE_ENV === "production") prodErrors(res, error);
+};
+
+const devErrors = (res: Response, error: BaseError) => {
+  res.status(error.httpCode).json({
+    status: error.httpCode,
+    message: error.message,
+    stackTrace: error.stack,
+    error: error,
+  });
+};
+
+const prodErrors = (res: Response, error: BaseError) => {
+  if (error.isOperational) {
+    res.status(error.httpCode).json({
+      status: error.httpCode,
+      message: error.message,
+    });
+  } else {
+    res.status(500).json({
+      status: HttpStatusCode.INTERNAL_SERVER,
+      message: "Oops! Something went wrong! Please try again later.",
+    });
   }
-  await errorHandler.handleError(error);
 };
 
 export default errorMiddleWare;

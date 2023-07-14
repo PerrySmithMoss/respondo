@@ -1,10 +1,11 @@
 import { Request, Response, NextFunction } from "express";
-import { AnyZodObject } from "zod";
-import { HttpStatusCode } from "../shared/types/http";
+import { AnyZodObject, ZodError } from "zod";
+import { ValidationError } from "../shared/errors/ValidationError";
+import { BaseError } from "../shared/errors/BaseError";
 
 const validate =
   (schema: AnyZodObject) =>
-  (req: Request, res: Response, next: NextFunction) => {
+  (req: Request, _res: Response, next: NextFunction) => {
     try {
       schema.parse({
         body: req.body,
@@ -13,12 +14,11 @@ const validate =
       });
       next();
     } catch (err: any) {
-      res.status(HttpStatusCode.BAD_REQUEST).send({
-        status: "ERROR",
-        errors: err.errors,
-      });
+      if (err instanceof ZodError) {
+        throw new ValidationError(err.issues[0].message);
+      }
 
-      next(err);
+      throw new BaseError(err.message);
     }
   };
 
