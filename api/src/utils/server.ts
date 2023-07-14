@@ -5,7 +5,6 @@ import cors from "cors";
 import errorMiddleware from "../middleware/errorHandler";
 import { errorHandler } from "../shared/errors/ErrorHandler";
 import { APIError } from "../shared/errors/ApiError";
-import { BaseError } from "../shared/errors/BaseError";
 
 function createServer() {
   const app = express();
@@ -16,18 +15,12 @@ function createServer() {
 
   app.use(router);
 
-  app.all("*", (req, res, next) => {
+  app.all("*", (req, _res, next) => {
     const err = new APIError(
       `Can't find ${req.originalUrl} on the server!`,
-      req.url,
       HttpStatusCode.NOT_FOUND,
       true
     );
-
-    res.status(err.httpCode).json({
-      status: "ERROR",
-      message: err.message,
-    });
 
     next(err);
   });
