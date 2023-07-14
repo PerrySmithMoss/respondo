@@ -21,7 +21,7 @@ export async function generateEmailResponseController(
         ? err.message
         : `Oops! There was an issue with the server while generating your email response.`;
 
-    res.status((<BaseError>err)?.httpCode || 500).send({
+    res.status((<BaseError>err)?.httpCode || 500).json({
       status: "ERROR",
       message: message,
     });
