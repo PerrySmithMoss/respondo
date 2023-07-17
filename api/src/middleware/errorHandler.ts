@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { BaseError } from "../shared/errors/BaseError";
 import { HttpStatusCode } from "../shared/types/http";
+import { errorHandler } from "../shared/errors/ErrorHandler";
 
 const errorMiddleWare = async (
   error: BaseError,
@@ -8,7 +9,9 @@ const errorMiddleWare = async (
   res: Response,
   _next: NextFunction
 ) => {
-  if (process.env.NODE_ENV === "development") devErrors(res, error) 
+  errorHandler.handleError(error);
+
+  if (process.env.NODE_ENV === "development") devErrors(res, error);
   else if (process.env.NODE_ENV === "production") prodErrors(res, error);
 };
 
